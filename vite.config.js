@@ -6,7 +6,8 @@ import mkcert from 'vite-plugin-mkcert';
 export default defineConfig(({ mode }) => {
 	const env = loadEnv(mode, process.cwd(), '');
 	return {
-		plugins: [react(), mkcert()],
+		base: process.env.BASE_PATH || '/',
+		plugins: [react(), ...(mode === 'development' ? [mkcert()] : [])],
 		define: {
 			'import.meta.env.STORYBLOK_DELIVERY_API_TOKEN': JSON.stringify(
 				env.STORYBLOK_DELIVERY_API_TOKEN,
@@ -18,3 +19,4 @@ export default defineConfig(({ mode }) => {
 		},
 	};
 });
+

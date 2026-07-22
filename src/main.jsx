@@ -29,12 +29,17 @@ storyblokInit({
 		grid: Grid,
 	},
 });
-const router = createBrowserRouter([
+const router = createBrowserRouter(
+	[
+		{
+			path: '/*',
+			Component: App,
+		},
+	],
 	{
-		path: '/*',
-		Component: App,
+		basename: import.meta.env.BASE_URL.replace(/\/$/, ''),
 	},
-]);
+);
 const root = document.getElementById('root');
 
 createRoot(root).render(
